@@ -1,0 +1,17 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compilar
+        run: cargo xtask bundle deepfilter-vst --release --no-default-features --features model-standard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deepfilter-windows-standard
+          path: target/bundled/
